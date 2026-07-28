@@ -22,6 +22,18 @@ const legacySlugMap: Record<string, string> = {
   video: "video"
 };
 
+function withBasePath(url?: string) {
+  if (!url) {
+    return undefined;
+  }
+
+  if (!url.startsWith("/")) {
+    return url;
+  }
+
+  return `${process.env.NEXT_PUBLIC_SITE_BASE_PATH ?? ""}${url}`;
+}
+
 export function generateStaticParams() {
   return categories
     .filter((category) => category.slug !== "video")
@@ -43,6 +55,8 @@ export default function CategoryPage({ params }: CategoryPageProps) {
   const isProductDetailCategory = category.slug === "ui-design";
   const isMobileAppCategory = category.slug === "mobile-app";
   const appProject = isMobileAppCategory ? projects[0] : null;
+  const appWebsiteUrl = withBasePath(appProject?.websiteUrl);
+  const appDownloadUrl = withBasePath(appProject?.downloadUrl);
 
   return (
     <main className="pt-28">
@@ -87,9 +101,9 @@ export default function CategoryPage({ params }: CategoryPageProps) {
               </h2>
               <p className="mt-6 text-lg leading-9 text-white/70">{appProject.description}</p>
               <div className="mt-9 flex flex-wrap gap-4">
-                {appProject.websiteUrl ? (
+                {appWebsiteUrl ? (
                   <a
-                    href={appProject.websiteUrl}
+                    href={appWebsiteUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex rounded-full bg-hot px-8 py-4 text-center text-lg font-black text-black transition duration-300 hover:-translate-y-1 hover:shadow-glow"
@@ -97,9 +111,9 @@ export default function CategoryPage({ params }: CategoryPageProps) {
                     网页查看
                   </a>
                 ) : null}
-                {appProject.downloadUrl ? (
+                {appDownloadUrl ? (
                   <a
-                    href={appProject.downloadUrl}
+                    href={appDownloadUrl}
                     download
                     className="inline-flex rounded-full border border-hot/70 px-8 py-4 text-center text-lg font-black text-hot transition duration-300 hover:-translate-y-1 hover:bg-hot hover:text-black hover:shadow-glow"
                   >
@@ -107,11 +121,11 @@ export default function CategoryPage({ params }: CategoryPageProps) {
                   </a>
                 ) : null}
               </div>
-              {appProject.websiteUrl ? (
-                <p className="mt-5 break-all text-sm text-white/45">网页: {appProject.websiteUrl}</p>
+              {appWebsiteUrl ? (
+                <p className="mt-5 break-all text-sm text-white/45">网页: {appWebsiteUrl}</p>
               ) : null}
-              {appProject.downloadUrl ? (
-                <p className="mt-2 break-all text-sm text-white/45">APK: {appProject.downloadUrl}</p>
+              {appDownloadUrl ? (
+                <p className="mt-2 break-all text-sm text-white/45">APK: {appDownloadUrl}</p>
               ) : null}
             </div>
           </Reveal>

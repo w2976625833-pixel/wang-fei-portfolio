@@ -1,5 +1,6 @@
 .next/
 out/
+.deploy-gh-pages/
 node_modules/
 *.log
 *.tsbuildinfo
